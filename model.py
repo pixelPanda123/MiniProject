@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights
+from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
 # ============================================================
 # Squeeze-and-Excitation (Channel Attention)
@@ -107,13 +107,15 @@ class AttentionResidual(nn.Module):
 # Lite Attn-RAI-Net Model
 # ============================================================
 class LiteAttnRAINet(nn.Module):
-    def __init__(self, num_classes):
+    def __init__(
+        self,
+        num_classes,
+        backbone_weights=MobileNet_V3_Small_Weights.DEFAULT
+    ):
         super(LiteAttnRAINet, self).__init__()
 
         # Backbone: MobileNetV3-Small
-        backbone = mobilenet_v3_small(
-            weights=MobileNet_V3_Small_Weights.DEFAULT
-        )
+        backbone = mobilenet_v3_small(weights=backbone_weights)
         self.features = backbone.features  # Output channels: 576
 
         # Multi-scale inception module
@@ -176,18 +178,24 @@ class LiteAttnRAINet(nn.Module):
 # ============================================================
 # Utility Function
 # ============================================================
-def get_model(num_classes):
+def get_model(
+    num_classes,
+    backbone_weights=MobileNet_V3_Small_Weights.DEFAULT
+):
     """
     Returns the LiteAttnRAINet model.
     """
-    return LiteAttnRAINet(num_classes=num_classes)
+    return LiteAttnRAINet(
+        num_classes=num_classes,
+        backbone_weights=backbone_weights
+    )
 
 
 # ============================================================
 # Model Summary (for testing)
 # ============================================================
 if __name__ == "__main__":
-    model = get_model(num_classes=10)
+    model = get_model(num_classes=10, backbone_weights=None)
     x = torch.randn(1, 3, 128, 128)
     y = model(x)
     print(model)

@@ -28,7 +28,10 @@ except ImportError:
 # Load Model Checkpoint Safely
 # ------------------------------------------------------------------
 def load_model(checkpoint_path, num_classes):
-    model = LiteRaiNet(num_classes=num_classes).to(DEVICE)
+    model = LiteRaiNet(
+        num_classes=num_classes,
+        backbone_weights=None
+    ).to(DEVICE)
 
     checkpoint = torch.load(
         checkpoint_path,

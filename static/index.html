@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Tomato Disease Detector</title>
+    <meta
+      name="description"
+      content="Upload a tomato leaf image and get a disease classification from the trained model."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="bg-orb orb-one"></div>
+      <div class="bg-orb orb-two"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <p class="eyebrow">Plant Intelligence</p>
+            <h1>Tomato Disease Detector</h1>
+          </div>
+        </div>
+        <p class="topbar-note">Powered by your trained LiteAttn-RAI-Net checkpoint</p>
+      </header>
+
+      <main class="hero-grid">
+        <section class="hero-copy panel">
+          <p class="eyebrow">Leaf diagnosis in one upload</p>
+          <h2>Turn the trained model into a usable crop health screen.</h2>
+          <p class="hero-text">
+            This app reuses the tomato-care visual direction from the provided UI and
+            connects it to your local PyTorch checkpoint so a farmer or student can
+            upload a leaf photo and instantly see the predicted disease class.
+          </p>
+
+          <div class="feature-strip">
+            <div class="feature-chip">Image upload</div>
+            <div class="feature-chip">Top-3 predictions</div>
+            <div class="feature-chip">Confidence score</div>
+          </div>
+        </section>
+
+        <section class="panel upload-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Step 1</p>
+            <h3>Upload a tomato leaf image</h3>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept="image/*" hidden />
+            <span class="dropzone-icon">+</span>
+            <strong>Drag and drop a photo here</strong>
+            <span>or click to choose an image from your device</span>
+          </label>
+
+          <div id="file-meta" class="file-meta hidden"></div>
+
+          <div class="button-row">
+            <button id="analyze-button" class="primary-button" disabled>
+              Analyze leaf
+            </button>
+            <button id="clear-button" class="secondary-button hidden" type="button">
+              Clear
+            </button>
+          </div>
+
+          <p id="status-message" class="status-message">
+            Waiting for an image. Supported inputs include JPG, JPEG, PNG, and similar image files.
+          </p>
+        </section>
+      </main>
+
+      <section class="results-grid">
+        <article class="panel preview-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Step 2</p>
+            <h3>Preview</h3>
+          </div>
+          <div class="preview-frame" id="preview-frame">
+            <img
+              id="preview-image"
+              alt="Uploaded tomato leaf preview"
+              class="hidden"
+            />
+            <p id="preview-placeholder">
+              Your selected leaf image will appear here before prediction.
+            </p>
+          </div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Step 3</p>
+            <h3>Prediction</h3>
+          </div>
+
+          <div id="result-state" class="result-state">
+            <span id="result-badge" class="result-badge">No result yet</span>
+            <h4 id="predicted-label">Upload an image to get started</h4>
+            <p id="result-summary">
+              The classifier result, summary, and top prediction scores will appear here.
+            </p>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span>Confidence</span>
+              <strong id="confidence-value">-</strong>
+            </div>
+            <div class="meter-track">
+              <span id="confidence-bar"></span>
+            </div>
+          </div>
+
+          <div class="prediction-block">
+            <div class="prediction-head">
+              <span>Top predictions</span>
+            </div>
+            <ul id="top-predictions" class="prediction-list">
+              <li class="prediction-empty">No predictions available yet.</li>
+            </ul>
+          </div>
+
+          <div class="insight-card">
+            <p class="eyebrow">Field note</p>
+            <p id="recommendation-text">
+              A short recommendation will appear after the model classifies the leaf.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel support-panel">
+        <div class="panel-heading compact-heading">
+          <p class="eyebrow">Supported output classes</p>
+          <h3>Your trained checkpoint labels</h3>
+        </div>
+        <div id="class-list" class="class-list">
+          <span class="class-pill muted">Loading classes...</span>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
